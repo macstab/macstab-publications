@@ -1,0 +1,26 @@
+@startuml gb-04-dispatch
+!include _style.iuml
+title GB0301 — why opening a private method can change which code runs
+
+participant "Order.total()" as A
+participant "JVM linker\n(JVMS §5.4.6)" as L
+participant "Order.fee()\n<i>private → public</i>" as P
+participant "ExpressOrder.fee()\n<i>subclass, same signature</i>" as S
+
+== Production class file: fee() is ACC_PRIVATE ==
+A -> L : invokevirtual Order.fee()\n<i>javac 11+, JEP 181 nestmates</i>
+L -> P : private method selected,\nno overriding
+== Test copy with fee() opened, no check ==
+A -> L : invokevirtual Order.fee()
+L -> S : public now → overridable,\nsubclass wins (JVMS §5.4.5)
+note over S #3a1c1c
+  the test now exercises code
+  production never runs
+end note
+== GlassBox ==
+note over A, S #3a1c1c
+  DispatchAnalyzer scans every invokevirtual / invokeinterface call site
+  and method handle in the copy: <b>GB0301, the build fails</b>
+  unless accepted with accept = GlassBox.OVERRIDE and a written reason
+end note
+@enduml

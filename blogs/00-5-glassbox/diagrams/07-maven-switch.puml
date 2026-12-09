@@ -1,0 +1,26 @@
+@startuml gb-07-maven-switch
+!include _style.iuml
+title Maven: outputDirectory switched per mojo execution, never per build
+
+participant "Maven\nlifecycle" as M
+participant "OutputDirectorySwitch\n(ExecutionListener)" as S
+participant "project.build\n.outputDirectory" as O
+
+M -> M : compile → target/classes
+M -> M : glassbox:transform (process-classes)\n→ target/glassbox-classes
+M -> S : mojoStarted(compiler:testCompile)
+S -> O : = target/glassbox-classes\n+ javac plugin scope=test
+M -> S : mojoSucceeded
+S -> O : restore target/classes
+M -> S : mojoStarted(surefire:test)
+S -> O : = target/glassbox-classes
+M -> S : mojoFailed / mojoSucceeded / mojoSkipped
+S -> O : restore
+M -> M : jar, install, deploy\n<i>see target/classes only</i>
+M -> M : glassbox:verify (verify)\nLeakVerifier over every archive
+note over S
+  state keyed by MojoExecution (IdentityHashMap),
+  so -T parallel builds do not share it;
+  a build that dies mid-way leaves nothing swapped
+end note
+@enduml

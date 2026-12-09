@@ -1,0 +1,28 @@
+@startuml gb-01-two-worlds
+!include _style.iuml
+title One compilation, two class directories — only tests see the opened one
+
+rectangle "src/main/java\n<i>@GlassBox private applyDiscount(..)</i>" as SRC
+rectangle "javac\n+ GlassBox plugin\n<i>reports only, writes nothing</i>" as JAVAC
+rectangle "build/classes/java/main\n<b>private</b> — compiler output" as ORIG #1a2b1a
+rectangle "glassboxClasses\n<i>copy + rewrite access_flags</i>" as GB
+rectangle "build/glassbox/classes/main\n<b>public</b> — test-only copy" as OPEN #2b1a1a
+rectangle "compileTestJava\n+ GlassBox plugin\n<i>checks every access at its line</i>" as TC
+rectangle "test" as T
+rectangle "jar / publish" as JAR
+rectangle "verifyGlassBoxNoLeak\n<i>main jar == compiler output,</i>\n<i>byte for byte</i>" as V
+
+SRC --> JAVAC
+JAVAC --> ORIG
+ORIG --> GB
+GB --> OPEN
+OPEN --> TC
+TC --> T
+ORIG --> JAR
+JAR --> V
+note right of OPEN
+  never an output of the main source set:
+  jar, sources, javadoc, publications
+  keep reading build/classes/java/main
+end note
+@enduml

@@ -1,0 +1,25 @@
+@startuml gb-02-rename-timeline
+!include _style.iuml
+title A library upgrade renames a private field: when do you find out?
+
+start
+:library 4.2 → 4.3\nprivate int retries → maxRetries;
+split
+  -[#f7768e]-> <b>reflection</b>;
+  :ReflectionTestUtils.setField(\n  client, "retries", 1);
+  :compileTestJava ✔\n<i>"retries" is just a String</i>;
+  :test run;
+  if (reflective call reached?) then (yes)
+    :IllegalArgumentException:\nCould not find field 'retries'\n<i>stack trace, at runtime, in CI</i>; <<#3a1c1c>>
+  else (no / swallowed)
+    :test passes, proves nothing\n<b>silent green</b>; <<#3a1c1c>>
+  endif
+split again
+  -[#9ece6a]-> <b>GlassBox</b>;
+  :@GlassBoxFor(fields = "retries")\nclient.retries = 1;
+  :glassboxLibrariesTest\n<b>GB0203</b>: "retries" matches no member; <<#1a2b1a>>
+  :compileTestJava ✘\nCheckoutTest.java:27:\ncannot find symbol: retries; <<#1a2b1a>>
+  :fixed in the IDE with completion,\nbefore a single test runs;
+end split
+stop
+@enduml

@@ -1,0 +1,30 @@
+@startuml gb-06-ide
+!include _style.iuml
+title Every editor has its own compiler — and its own access check
+
+rectangle "IntelliJ IDEA\n<i>own Java front end</i>" as IJ
+rectangle "JavaErrorFilter extension point\nGlassBoxErrorFilter drops ACCESS_* errors\nthe policy allows — <b>no agent</b>" as IJX #1a2b1a
+
+rectangle "Eclipse / VS Code (jdt.ls)\n<i>ECJ</i>" as EC
+rectangle "glassbox-jdt agent\nweaves canBeSeenBy(..),\nSourceTypeBinding.isNestmateOf" as ECX #2b1a1a
+
+rectangle "NetBeans\n<i>nb-javac</i>" as NB
+rectangle "glassbox-javac-agent\nweaves Resolve.isAccessible,\nLog.report" as NBX #2b1a1a
+
+rectangle "policy.json\n<i>testSourceRoots, opened elements, rules</i>" as POL
+rectangle "ide/jdt-fixes\nquick fixes, reflection rewrite,\ncompletion, use counts" as FIX
+
+IJ --> IJX
+EC --> ECX
+NB --> NBX
+IJX ..> POL
+ECX ..> POL
+NBX ..> POL
+EC ..> FIX
+NB ..> FIX
+note bottom of POL
+  hooks only ever turn a rejected access into an allowed one,
+  only in test source roots, and keep the compiler's answer
+  on any failure. Main code keeps every access error.
+end note
+@enduml

@@ -1,0 +1,31 @@
+@startuml gb-03-classfile
+!include _style.iuml
+title PriceCalculator.class — what GlassBox rewrites, and what it does not touch
+
+rectangle "ClassFile (JVMS §4.1)" {
+  rectangle "magic, minor/major version" as V #161b22
+  rectangle "constant_pool[]\n<i>names, descriptors, strings</i>" as CP #161b22
+  rectangle "<b>access_flags</b>  (class)\nACC_PUBLIC for opened types" as AF #2b1a1a
+  rectangle "this_class, super_class, interfaces[]" as TH #161b22
+  rectangle "fields[]\n<b>access_flags</b>  ACC_PRIVATE → ACC_PUBLIC\nname, descriptor, ConstantValue unchanged" as F #2b1a1a
+  rectangle "methods[]\n<b>access_flags</b>  ACC_PRIVATE → ACC_PUBLIC\nCode, StackMapTable, exceptions unchanged" as M #2b1a1a
+  rectangle "attributes[]\n<b>InnerClasses</b> entries widened in every class file\n<b>PermittedSubclasses</b> dropped only for unseal = true\nNestHost / NestMembers / Signature untouched" as A #2b1a1a
+  V -[hidden]down- CP
+  CP -[hidden]down- AF
+  AF -[hidden]down- TH
+  TH -[hidden]down- F
+  F -[hidden]down- M
+  M -[hidden]down- A
+}
+note right of CP
+  ClassWriter(reader, 0):
+  no COMPUTE_FRAMES, no COMPUTE_MAXS.
+  The constant pool is copied as a block,
+  so every untouched byte stays identical.
+end note
+note right of M
+  The code does not change.
+  Only the question
+  "who may link to this?" does.
+end note
+@enduml

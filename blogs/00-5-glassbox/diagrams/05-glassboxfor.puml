@@ -1,0 +1,24 @@
+@startuml gb-05-glassboxfor
+!include _style.iuml
+title @GlassBoxFor — opening a class you do not own, for one test class only
+
+|#0f141a|before test compilation|
+start
+:glassboxScanTest\nparse test sources (no compile)\n<i>@GlassBoxFor(fields = "retries") PaymentClient payments</i>;
+:resolve PaymentClient like javac\n<i>same file, imports, package, java.lang</i>;
+:glassboxLibrariesTest\ncopy payments-4.2.jar → build/glassbox/libraries/test/;
+:rewrite flags of matching members only\nstrip signature files (GB0304);
+:DispatchAnalyzer + FrameworkAnalyzer over the copy\n(GB0301, GB0302);
+|#0f141a|test compilation|
+:test classpath: copy replaces original jar;
+:javac plugin: only CheckoutTest,\nits nested classes and subclasses may touch\nPaymentClient.retries;
+if (InvoiceTest uses it too?) then (yes)
+  :<b>GB0201</b>\n"declared by CheckoutTest";
+  stop
+else (no)
+  :compiles;
+endif
+|#0f141a|runtime classpath|
+:main code + jar packaging\nstill see payments-4.2.jar unchanged;
+stop
+@enduml

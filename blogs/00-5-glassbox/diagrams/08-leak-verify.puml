@@ -1,0 +1,26 @@
+@startuml gb-08-leak-verify
+!include _style.iuml
+title LeakVerifier — release safety is checked, not assumed
+
+start
+:for every .class entry of every produced archive\n<i>jar, war, bootJar, shadowJar, test-jar, assemblies</i>\n<i>BOOT-INF/classes/, WEB-INF/classes/ prefix stripped</i>;
+if (bytes == an opened class?) then (yes)
+  :GB0601 leak; <<#3a1c1c>>
+  stop
+endif
+if (name of an opened class,\nbytes differ, flags wider than original?) then (yes)
+  :GB0601 leak\n<i>catches relocated / repackaged copies</i>; <<#3a1c1c>>
+  stop
+endif
+if (main jar and class exists in compiler output,\nbut bytes differ?) then (yes)
+  :GB0601\n<i>module-info.class exempt</i>; <<#3a1c1c>>
+  stop
+endif
+:clean;
+stop
+note right
+  GB0601 severity cannot be lowered.
+  The only switch is failOnLeak = false,
+  which logs GB0602 on every build.
+end note
+@enduml
