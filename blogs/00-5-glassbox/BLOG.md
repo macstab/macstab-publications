@@ -12,7 +12,7 @@
 
 ![The GlassBox logo, a teal glass cube with an amber crystal, bursting out of shattered glass panes engraved with reflection calls such as setAccessible and getDeclaredField.](images/header.png)
 
-> **Part 2 of 2.** [Part 1](https://github.com/macstab/macstab-publications/blob/main/blogs/00-5-glassbox/BLOG.medium.md) introduces the problem, the usage and a verified quick start. This part assumes fluency with class files, linking and javac. *Disclosure: I am the author of GlassBox. Where this analysis found the library’s own documentation inaccurate, or found defects, it says so.*
+> **Part 2 of 2.** [Part 1, *The Reflection Killer*](https://github.com/macstab/macstab-publications/blob/main/blogs/00-5-glassbox/BLOG.medium.md), introduces the problem, the usage and a verified quick start. This part assumes fluency with class files, linking and javac. *Disclosure: I am the author of GlassBox. Where this analysis found the library’s own documentation inaccurate, or found defects, it says so.*
 
 ---
 

@@ -8,9 +8,9 @@
      and the Gradle Plugin Portal: Gradle 9.9.3 and Maven (repository wrapper), JDK 25 toolchain, both green.
      This comment is invisible after conversion. -->
 
-# Test Private Java Code Directly: No Reflection, No Wider API, Nothing Changed in What You Ship
+# The Reflection Killer: Test Private Java Code Directly, Checked by the Compiler
 
-*GlassBox, Part 1 of 2: how rewriting access flags in a test-only copy of your class files lets tests call private members as plain, compiler-checked Java, and why the artifacts you ship stay exactly as javac produced them.*
+*GlassBox, Part 1 of 2: why your Java tests no longer need `setAccessible`, member names in strings or `--add-opens`, and why what you ship stays exactly as javac produced it.*
 
 ![The GlassBox logo, a teal glass cube with an amber crystal, bursting out of shattered glass panes engraved with reflection calls such as setAccessible and getDeclaredField, with the caption “GlassBox. Test private code directly.”](images/header.png)
 
