@@ -6,7 +6,7 @@
      Byte-level data: examples/gradle-basic built on JDK 17 (class-file major version 61).
      Experiments (2026-12-10): Failsafe IT on examples/maven-basic; private-final override; Gradle compile avoidance. -->
 
-# Two Bits in a Class File: A Specification-Level Analysis of GlassBox
+# The Reflection Killer, Dissected: The Two Bits That Open Private Java Code to Your Tests
 
 *GlassBox, Part 2 of 2: how a build-time rewrite of access flags in a test-only copy gives tests compiler-checked access to private members; which JLS and JVMS rules make that work; which invariants survive, which do not; and exactly where the safety guarantees end.*
 

@@ -14,7 +14,7 @@
 
 ![The GlassBox logo, a teal glass cube with an amber crystal, bursting out of shattered glass panes engraved with reflection calls such as setAccessible and getDeclaredField, with the caption “GlassBox. Test private code directly.”](images/header.png)
 
-> **Part 1 of 2, the introduction.** Problem, idea, usage, safety model, and a quick start you can follow in minutes. **[Part 2](https://github.com/macstab/macstab-publications/blob/main/blogs/00-5-glassbox/BLOG.md)** is the specification-level deep dive. *Disclosure: I am the author of GlassBox.*
+> **Part 1 of 2, the introduction.** Problem, idea, usage, safety model, and a quick start you can follow in minutes. **[Part 2, *The Reflection Killer, Dissected*](https://github.com/macstab/macstab-publications/blob/main/blogs/00-5-glassbox/BLOG.md)**, is the specification-level deep dive. *Disclosure: I am the author of GlassBox.*
 
 ---
 
@@ -285,7 +285,7 @@ The old trade-off existed because both enforcers of `private` read the same byte
 
 **GitHub:** [github.com/macstab/glassbox](https://github.com/macstab/glassbox) · Apache 2.0 · Maven Central · tested on JDK 17, 21, 25, 27 · Gradle 8.13, 8.14.8, 9.9.3 · Maven 3.9.16 and 4.0.0-rc-7
 
-**[Continue with Part 2, the deep dive →](https://github.com/macstab/macstab-publications/blob/main/blogs/00-5-glassbox/BLOG.md)**
+**[Continue with Part 2: *The Reflection Killer, Dissected* →](https://github.com/macstab/macstab-publications/blob/main/blogs/00-5-glassbox/BLOG.md)**
 
 ---
 
