@@ -18,7 +18,7 @@ split again
   -[#9ece6a]-> <b>GlassBox</b>;
   :@GlassBoxFor(fields = "retries")\nclient.retries = 1;
   :glassboxLibrariesTest\n<b>GB0203</b>: "retries" matches no member; <<#1a2b1a>>
-  :compileTestJava ✘\nCheckoutTest.java:27:\ncannot find symbol: retries; <<#1a2b1a>>
+  :after fixing the pattern:\ncompileTestJava ✘\nCheckoutTest.java:27:\ncannot find symbol: retries; <<#1a2b1a>>
   :fixed in the IDE with completion,\nbefore a single test runs;
 end split
 stop

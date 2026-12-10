@@ -9,8 +9,9 @@ rectangle "glassboxClasses\n<i>copy + rewrite access_flags</i>" as GB
 rectangle "build/glassbox/classes/main\n<b>public</b> — test-only copy" as OPEN #2b1a1a
 rectangle "compileTestJava\n+ GlassBox plugin\n<i>checks every access at its line</i>" as TC
 rectangle "test" as T
-rectangle "jar / publish" as JAR
-rectangle "verifyGlassBoxNoLeak\n<i>main jar == compiler output,</i>\n<i>byte for byte</i>" as V
+rectangle "jar" as JAR
+rectangle "verifyGlassBoxNoLeak\n<i>runs in check and before publish*</i>\n<i>main-jar classes == compiler output</i>" as V
+rectangle "publish" as PUB
 
 SRC --> JAVAC
 JAVAC --> ORIG
@@ -20,6 +21,7 @@ OPEN --> TC
 TC --> T
 ORIG --> JAR
 JAR --> V
+V --> PUB
 note right of OPEN
   never an output of the main source set:
   jar, sources, javadoc, publications

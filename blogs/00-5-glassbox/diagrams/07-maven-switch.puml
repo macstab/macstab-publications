@@ -9,15 +9,16 @@ participant "project.build\n.outputDirectory" as O
 M -> M : compile → target/classes
 M -> M : glassbox:transform (process-classes)\n→ target/glassbox-classes
 M -> S : mojoStarted(compiler:testCompile)
-S -> O : = target/glassbox-classes\n+ javac plugin scope=test
+S -> O : set to target/glassbox-classes\n+ javac plugin scope=test
 M -> S : mojoSucceeded
 S -> O : restore target/classes
 M -> S : mojoStarted(surefire:test)
-S -> O : = target/glassbox-classes
+S -> O : set to target/glassbox-classes
 M -> S : mojoFailed / mojoSucceeded / mojoSkipped
 S -> O : restore
-M -> M : jar, install, deploy\n<i>see target/classes only</i>
-M -> M : glassbox:verify (verify)\nLeakVerifier over every archive
+M -> M : jar (package)\n<i>packages target/classes</i>
+M -> M : glassbox:verify (verify)\nLeakVerifier over every checked archive
+M -> M : install, deploy\n<i>only after verify passed</i>
 note over S
   state keyed by MojoExecution (IdentityHashMap),
   so -T parallel builds do not share it;

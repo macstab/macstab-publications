@@ -3,13 +3,13 @@
 title LeakVerifier — release safety is checked, not assumed
 
 start
-:for every .class entry of every produced archive\n<i>jar, war, bootJar, shadowJar, test-jar, assemblies</i>\n<i>BOOT-INF/classes/, WEB-INF/classes/ prefix stripped</i>;
+:for every .class entry of every checked archive\n<i>Gradle Jar tasks: jar, war, bootJar, shadowJar</i>\n<i>Maven: main, attached and additionalArtifacts</i>\n<i>BOOT-INF/classes/, WEB-INF/classes/ prefix stripped</i>;
 if (bytes == an opened class?) then (yes)
   :GB0601 leak; <<#3a1c1c>>
   stop
 endif
 if (name of an opened class,\nbytes differ, flags wider than original?) then (yes)
-  :GB0601 leak\n<i>catches relocated / repackaged copies</i>; <<#3a1c1c>>
+  :GB0601 leak\n<i>catches copies rewritten under the same name</i>; <<#3a1c1c>>
   stop
 endif
 if (main jar and class exists in compiler output,\nbut bytes differ?) then (yes)
@@ -20,7 +20,10 @@ endif
 stop
 note right
   GB0601 severity cannot be lowered.
-  The only switch is failOnLeak = false,
-  which logs GB0602 on every build.
+  failOnLeak = false turns it into a warning
+  and logs GB0602 on every build.
+  Skipping the task (-x, <skip>) bypasses it
+  without a warning; relocated and nested copies
+  are not checked (see §7).
 end note
 @enduml
